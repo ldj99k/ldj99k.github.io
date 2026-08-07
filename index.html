@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05091b" />
+  <title>SKY STRIKE</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Sky Strike 비행기 슈팅 게임">
+    <canvas id="game" width="960" height="640"></canvas>
+    <section class="hud" aria-live="polite"><div class="brand">SKY STRIKE<br><small id="stage-label">NEXT BOSS 01 · 01:00</small></div><div class="score">SCORE<br><span id="score">000000</span><br><small id="timer">00:00</small></div></section>
+    <div class="fighter-bars"><div class="fighter" id="p1-bars">1P HP <b id="p1-hp-text">100 / 100</b><div class="bar hp"><i id="p1-hp"></i></div><div class="bar shield" id="p1-shield-wrap" hidden><i id="p1-shield"></i></div></div><div class="fighter hidden" id="p2-bars">2P HP <b id="p2-hp-text">100 / 100</b><div class="bar hp"><i id="p2-hp"></i></div><div class="bar shield" id="p2-shield-wrap" hidden><i id="p2-shield"></i></div></div></div>
+    <div class="hud-bottom"><div id="bombs">1P BOMB × 1</div><div id="level">TEAM LV. 1 · 0 / 15 KILLS</div><div id="drones">MINI FIGHTERS × 0</div><div id="drop-level">ITEM DROP LV. 0 / 5</div></div>
+
+    <section class="screen" id="menu"><div class="card"><h1>SKY STRIKE<b>AIR DEFENSE</b></h1><p class="subtitle">10분간의 작전. 30초마다 중간보스, 1분마다 보스가 출현합니다.<br>10번째 보스를 격추하면 하늘을 탈환합니다.</p><label class="name-field">TEAM NAME <input id="player-name" value="PLAYER" maxlength="12" autocomplete="off" /></label><div class="button-stack"><button id="game-start">GAME START</button><div id="mode-picker" class="hidden"><button data-mode="1">1P · SINGLE PLAYER</button><button class="alt" data-mode="2">2P · MULTI PLAYER</button></div><button id="how-button">HOW TO PLAY</button><button class="alt" id="settings-button">SETTINGS</button><button class="danger" id="end-button">END</button></div><div id="how-panel" class="hidden"><p><strong>1P</strong> · 이동 W/A/S/D 또는 방향키 · 자동 공격 · 폭탄 B</p><p><strong>2P</strong> · 1P: W/A/S/D · 2P: 방향키 · 자동 공격 · 폭탄 1P B / 2P /</p><p><strong>적 계급</strong> · 이병: 무공격 변화 패턴 · 일병: 단발 · 상병: 3연발 · 병장: 켜졌다 꺼지는 보호막</p><p>적을 처치해 레벨업을 하고 업그레이드를 선택하세요. 아이템을 획득하면 회복·미니 전투기·폭탄·쉴드를 얻습니다. 모바일에서는 방향 버튼을 누른 채 움직일 수 있으며 공격은 자동입니다.</p></div><div class="leaderboard"><h2>TOP 10 PILOTS</h2><div id="menu-board"></div></div></div></section>
+
+    <section class="screen hidden" id="settings"><div class="card"><h2>SOUND SETTINGS</h2><div class="settings-list"><label class="settings-row">MASTER<input id="master-volume" type="range" min="0" max="100" value="85" /><output id="master-volume-value">85</output></label><label class="settings-row">BGM<input id="bgm-volume" type="range" min="0" max="100" value="55" /><output id="bgm-volume-value">55</output></label><label class="settings-row">SFX<input id="sfx-volume" type="range" min="0" max="100" value="70" /><output id="sfx-volume-value">70</output></label></div><div class="button-stack"><button id="settings-close">CLOSE</button></div></div></section>
+
+    <section class="screen hidden" id="upgrade"><div class="card"><h2>LEVEL UP</h2><p>팀 업그레이드를 하나 선택하세요. 키보드 1~8으로도 선택할 수 있습니다.</p><div class="upgrade-grid"><button data-upgrade="attack"><b>1 · ATTACK POWER</b><small>공격력이 50% 증가합니다.</small></button><button data-upgrade="health"><b>2 · MAX HEALTH</b><small>최대 체력이 25% 증가하고 일부 회복합니다.</small></button><button data-upgrade="multi"><b>3 · MULTI SHOT</b><small>발사 수 +1 (최대 5발)</small></button><button data-upgrade="speed"><b>4 · ATTACK SPEED</b><small>공격 속도가 25% 증가합니다.</small></button><button data-upgrade="move"><b>5 · INCREASE MOVEMENT</b><small>이동 속도가 20% 증가합니다.</small></button><button data-upgrade="drop"><b>6 · ITEM DROP</b><small>아이템 드롭 확률 증가 (최대 5단계)</small></button><button data-upgrade="droneAttack"><b>7 · MINI ATTACK</b><small>미니 전투기 공격력 25% 증가</small></button><button data-upgrade="droneSpeed"><b>8 · MINI FIRE RATE</b><small>미니 전투기 공격 속도 25% 증가</small></button></div></div></section>
+
+    <section class="screen hidden" id="pause"><div class="card"><h2>PAUSED</h2><p>작전이 일시 정지되었습니다.</p><div class="button-stack"><button id="continue-button">CONTINUE</button><button class="danger" id="quit-button">QUIT TO MAIN MENU</button></div></div></section>
+    <section class="screen hidden" id="result"><div class="card"><h1 id="result-title">MISSION FAILED<b>TRY AGAIN</b></h1><p class="subtitle" id="result-text"></p><div class="leaderboard"><h2>TOP 10 PILOTS</h2><div id="result-board"></div></div><div class="button-stack" style="margin-top:18px"><button id="again-button">PLAY AGAIN</button><button id="menu-button">MAIN MENU</button></div></div></section>
+
+    <button id="pause-button" class="hidden" aria-label="게임 일시 정지">Ⅱ PAUSE</button>
+    <div id="touch-controls" aria-hidden="true"><div class="joystick" id="joystick" aria-label="이동 조이스틱"><div class="joystick-knob" id="joystick-knob"></div></div><div class="touch-actions"><button class="bomb" data-touch="bomb">BOMB</button></div></div>
+  </main>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/boss-data.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
